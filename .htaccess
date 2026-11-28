@@ -1,0 +1,28 @@
+# EquiDose Pro Production cPanel / Apache / LiteSpeed Configuration
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Redirect equidosepro.com and www variants cleanly to https://equidosepro.app
+  RewriteCond %{HTTP_HOST} ^(www\.)?equidosepro\.com$ [NC,OR]
+  RewriteCond %{HTTP_HOST} ^www\.equidosepro\.app$ [NC]
+  RewriteRule ^(.*)$ https://equidosepro.app/$1 [R=301,L]
+
+  # Enforce HTTPS on equidosepro.app
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "no-referrer"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+  # Ensure Service Worker & index.html check for updates cleanly when you upload new versions via FileZilla
+  <FilesMatch "^(sw\.js|manifest\.json|index\.html)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

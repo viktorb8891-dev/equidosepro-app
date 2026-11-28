@@ -1,0 +1,91 @@
+{
+  "id": "./index.html",
+  "name": "EquiDose Pro \u2014 Methadone & Opioid Converter",
+  "short_name": "EquiDose",
+  "description": "Offline clinical non-linear methadone & 34-opioid equianalgesic converter, cross-taper planner, and PRN calculator.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "categories": [
+    "medical",
+    "health",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Live Active Body Level",
+      "short_name": "Live Level",
+      "url": "./index.html?tab=tracker",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Med & Grapefruit Checker",
+      "short_name": "Interactions",
+      "url": "./index.html?tab=protocols",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Opiate \u2192 Methadone",
+      "short_name": "To Methadone",
+      "url": "./index.html?mode=forward",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Methadone \u2192 Opiate",
+      "short_name": "From Methadone",
+      "url": "./index.html?mode=reverse",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
